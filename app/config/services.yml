@@ -71,6 +71,10 @@ services:
         arguments:
             $client: '@Wallabag\HttpClient\HostnameDenyListHttpClient.inner'
 
+    Wallabag\Event\Subscriber\DisabledImporterSubscriber:
+        arguments:
+            $disabledRoutes: '%wallabag.import.disabled_routes%'
+
     Wallabag\HttpClient\HostnameDenyList:
         arguments:
             $hostnames: '%env(csv:WALLABAG_FETCH_BLOCKED_HOSTS)%'
